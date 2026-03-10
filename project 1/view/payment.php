@@ -1,17 +1,16 @@
 <?php
-/**
- * Payment Listing Page
- * Responsibility: Displays a table of all recorded inward payments for the authenticated user.
- */
+/* ── Auth Guard ── */
+if (session_status() == PHP_SESSION_NONE) {
+  session_start();
+}
+if (!isset($_SESSION['user_id'])) {
+  header('Location: ../front/login.html');
+  exit;
+}
 
 $page_title = 'Payment - GoInvoice';
 $additional_css = ['main.css'];
 include '../includes/header.php';
-
-if (!$is_logged_in) {
-  header('Location: ../front/login.html');
-  exit;
-}
 ?>
 <div class="section1">
   <div class="title">Payment</div>

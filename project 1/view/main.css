@@ -80,8 +80,7 @@ body {
   border-top: 2px solid #ddd;
   border-bottom: 2px solid #ddd;
   overflow-x: auto;
-  margin-left: 2rem;
-  margin-right: 2rem;
+  margin: 0 1rem;
 }
 
 .tab {
@@ -211,6 +210,8 @@ table td {
   padding: 12px;
   text-align: left;
   border-bottom: 1px solid #e0e0e0;
+  min-width: 120px;
+  /* Ensure content doesn't squash too much */
 }
 
 a {
@@ -306,6 +307,7 @@ a {
   border: 1px solid #ddd;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -862,4 +864,149 @@ td textarea {
   max-width: 95%;
   margin: 20px auto;
   padding: 0 20px;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 768px) {
+  .section1 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    max-width: 95%;
+    padding: 15px;
+  }
+
+  .section1 .stats {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stat-items {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .stat-box {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .button-group {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .button-group input,
+  .button-group button {
+    width: 100% !important;
+    margin-right: 0 !important;
+  }
+
+  .invoice-table {
+    max-width: 95%;
+    padding: 10px;
+    margin: 20px auto;
+  }
+
+  table th,
+  table td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .card,
+  .info-card {
+    min-width: 100%;
+    width: 100%;
+    margin: 0 0 20px 0;
+    padding: 15px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-row label {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-bottom: 5px;
+  }
+
+  .form-row input,
+  .form-row select,
+  .form-row textarea {
+    width: 100%;
+  }
+
+  .form-check {
+    padding-left: 0;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .container-product {
+    padding: 15px;
+    margin: 10px;
+  }
+
+  .top-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .top-buttons button {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .section {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .the-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .the-row label {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-bottom: 5px;
+  }
+
+  .footer-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-buttons button {
+    width: 100%;
+  }
+
+  .nav-tabs {
+    margin: 0;
+    gap: 5px;
+  }
+
+  .tab {
+    padding: 8px;
+    min-width: 80px;
+    font-size: 12px;
+  }
+
+  .tab a .nav-icon {
+    font-size: 16px;
+  }
 }

@@ -1,20 +1,16 @@
 <?php
-/**
- * Sales Invoice Creation Form
- * Responsibility: Provides a comprehensive form for creating sales invoices including
- *                 customer selection, invoice details, product line items with GST calculations,
- *                 payment method, and notes.
- */
+/* ── Auth Guard ── */
+if (session_status() == PHP_SESSION_NONE) {
+  session_start();
+}
+if (!isset($_SESSION['user_id'])) {
+  header('Location: ../front/login.html');
+  exit;
+}
 
 $page_title = 'Create Sales Invoice';
 $additional_css = ['main.css'];
 include '../includes/header.php';
-
-/* ── Auth Guard ── */
-if (!$is_logged_in) {
-  header('Location: ../front/login.html');
-  exit;
-}
 ?>
 
 <!-- Layout Wrapper -->

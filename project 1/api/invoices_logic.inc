@@ -281,18 +281,33 @@ function handleCreateInvoice($db, $user_id, $invoice_type) {
         $table = $invoice_type === 'sales' ? 'sales_invoices' : 'purchase_invoices';
         $customer_field = $invoice_type === 'sales' ? 'customer_id' : 'vendor_id';
         
-        $stmt = $db->prepare("
-            INSERT INTO {$table} (user_id, invoice_number, {$customer_field}, invoice_date, due_date, 
-                                 subtotal, gst_amount, total_amount, paid_amount, payment_status, payment_method, notes,
-                                 bank_name, bank_branch, account_name, account_number, ifsc_code, upi_id, qr_code_path) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ");
-        
-        $stmt->execute([
+        // Build base columns and values
+        $columns = [
+            'user_id', 'invoice_number', $customer_field, 'invoice_date', 'due_date',
+            'subtotal', 'gst_amount', 'total_amount', 'paid_amount', 'payment_status', 
+            'payment_method', 'notes'
+        ];
+        $placeholders = ['?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?'];
+        $params = [
             $user_id, $invoice_number, $customer_id, $invoice_date, $due_date,
-            $subtotal, $total_gst, $total_amount, $paid_amount, $payment_status, $payment_method, $notes,
-            $bank_name, $bank_branch, $account_name, $account_number, $ifsc_code, $upi_id, $qr_code_path
-        ]);
+            $subtotal, $total_gst, $total_amount, $paid_amount, $payment_status, 
+            $payment_method, $notes
+        ];
+
+        // Add bank details ONLY for purchase invoices
+        if ($invoice_type === 'purchase') {
+            $columns = array_merge($columns, [
+                'bank_name', 'bank_branch', 'account_name', 'account_number', 'ifsc_code', 'upi_id', 'qr_code_path'
+            ]);
+            $placeholders = array_merge($placeholders, ['?', '?', '?', '?', '?', '?', '?']);
+            $params = array_merge($params, [
+                $bank_name, $bank_branch, $account_name, $account_number, $ifsc_code, $upi_id, $qr_code_path
+            ]);
+        }
+        
+        $sql = "INSERT INTO {$table} (" . implode(', ', $columns) . ") VALUES (" . implode(', ', $placeholders) . ")";
+        $stmt = $db->prepare($sql);
+        $stmt->execute($params);
         
         $invoice_id = $db->lastInsertId();
         

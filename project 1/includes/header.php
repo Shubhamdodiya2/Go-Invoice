@@ -35,6 +35,49 @@ $business_name = $_SESSION['business_name'] ?? '';
 endif; ?>
      <!-- Global API handler (defines window.apiHandler and window.offlineHandler) -->
      <script src="../front/js/api-handler.js"></script>
+     <style>
+         @media (max-width: 768px) {
+             .navbar { padding: 0.5rem 1rem !important; height: auto !important; min-height: 4rem !important; }
+             .navbar-brand img { width: 50px !important; height: 50px !important; margin-right: 5px !important; }
+             .navbar-brand p { font-size: 1.1rem !important; margin-bottom: 0 !important; }
+             .navbar-toggler { padding: 0.25rem 0.5rem !important; font-size: 1rem !important; }
+             
+             .navbar-collapse { 
+                 background: white; 
+                 padding: 1rem; 
+                 border-radius: 8px; 
+                 box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                 margin-top: 10px;
+                 position: absolute;
+                 top: 100%;
+                 left: 10px;
+                 right: 10px;
+                 z-index: 1000;
+             }
+             
+             .navbar-nav { margin-left: 0 !important; }
+             .nav-link { margin-left: 0 !important; padding: 12px 15px !important; border-bottom: 1px solid #f0f0f0; width: 100%; }
+             .nav-link b { font-weight: 600 !important; }
+             
+             .navbar-nav.ms-auto { 
+                 flex-direction: row !important; 
+                 gap: 10px; 
+                 margin-top: 10px !important;
+                 justify-content: center;
+             }
+             .navbar-nav .btn-primary { 
+                 margin: 0 !important; 
+                 flex: 1;
+                 text-align: center;
+                 font-size: 0.9rem !important;
+                 padding: 8px !important;
+             }
+
+             .top-bar { flex-direction: column; height: auto !important; padding: 15px !important; }
+             .top-bar .left-section { margin-left: 0 !important; margin-bottom: 10px; text-align: center; }
+             .top-bar .right-section { margin-right: 0 !important; flex-wrap: wrap; justify-content: center; gap: 10px; }
+         }
+     </style>
 </head>
 <body>
     <?php if ($is_logged_in): ?>
@@ -99,7 +142,7 @@ endif; ?>
                 } catch(_) {}
             }
 
-            // Logout handler: call API then redirect to main.html
+            // Logout handler: call API then redirect to index.html
             var logout = document.getElementById('logoutBtn');
             if (logout) {
                 logout.addEventListener('click', function(e){
@@ -109,7 +152,7 @@ endif; ?>
                         .finally(function(){
                             try { localStorage.removeItem('goinvoice_user'); } catch(_) {}
                             try { localStorage.removeItem('goinvoice_logo_path'); } catch(_) {}
-                            window.location.href = '../front/main.html';
+                            window.location.href = '../front/index.html';
                         });
                 });
             }
@@ -179,7 +222,7 @@ else: ?>
         <!-- Public Navigation -->
         <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
             <div class="container-fluid">
-                <a class="navbar-brand" href="../front/main.html">
+                <a class="navbar-brand" href="../front/index.html">
                     <img src="../images/invoicelogo.png" width="100" height="100" class="d-inline-block align-text-top" alt="GoInvoice Logo">
                     <p>GoInvoice</p>
                 </a>
@@ -192,7 +235,7 @@ else: ?>
                 </button>
                 <div class="collapse navbar-collapse ms-5" id="navbarNavAltMarkup">
                   <div class="navbar-nav ms-5">
-                    <a class="nav-link" href="../front/main.html">Home</a>
+                    <a class="nav-link" href="../front/index.html">Home</a>
                     <a class="nav-link" href="../front/feactures.html">Features</a>
                     <a class="nav-link" href="../front/patner.html">Partner</a>
                     <a class="nav-link" href="../front/about.html">About</a>

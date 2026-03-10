@@ -25,6 +25,24 @@ if (isset($_GET['delete'])) {
   }
 }
 
+// Process Status Toggle Request
+if (isset($_GET['toggle_status']) && isset($_GET['new_status'])) {
+  try {
+    $targetUserId = (int)$_GET['toggle_status'];
+    $newStatus = $_GET['new_status'] === 'active' ? 'active' : 'inactive';
+    
+    $statusStmt = $pdo->prepare("UPDATE users SET status = ? WHERE id = ?");
+    $statusStmt->execute([$newStatus, $targetUserId]);
+    
+    header("Location: customers.php?msg=status_updated");
+    exit;
+  }
+  catch (PDOException $statusError) {
+    error_log("Admin Customer Status Toggle Error: " . $statusError->getMessage());
+    $operationError = "Failed to update user status.";
+  }
+}
+
 // Retrieve Full User Directory
 try {
   $search = isset($_GET['search']) ? trim($_GET['search']) : '';
@@ -166,10 +184,25 @@ endif; ?>
                         </td>
                         <td>
                           <a href="user_details.php?id=<?php echo (int)$user['id']; ?>">
-                            <button class="btn small outline"><i class="fa-solid fa-id-card"></i> View</button>
+                            <button class="btn small outline" title="View Details"><i class="fa-solid fa-id-card"></i> View</button>
                           </a>
+                          
+                          <?php if ($user['status'] === 'active'): ?>
+                            <a href="customers.php?toggle_status=<?php echo (int)$user['id']; ?>&new_status=inactive" onclick="return confirm('Are you sure you want to de-activate this user?')">
+                              <button class="btn small outline" style="margin-left: 5px; color: #f59e0b; border-color: #f59e0b;" title="Deactivate User">
+                                <i class="fa-solid fa-user-slash"></i> Inactive
+                              </button>
+                            </a>
+                          <?php else: ?>
+                            <a href="customers.php?toggle_status=<?php echo (int)$user['id']; ?>&new_status=active">
+                              <button class="btn small outline" style="margin-left: 5px; color: #10b981; border-color: #10b981;" title="Activate User">
+                                <i class="fa-solid fa-user-check"></i> Active
+                              </button>
+                            </a>
+                          <?php endif; ?>
+
                           <a href="customers.php?delete=<?php echo (int)$user['id']; ?>" onclick="return confirm('Are you sure you want to remove this user? This action cannot be undone.')">
-                            <button class="btn small logout" style="margin-left: 5px;"><i class="fa-solid fa-trash-can"></i> Delete</button>
+                            <button class="btn small logout" style="margin-left: 5px;" title="Delete User"><i class="fa-solid fa-trash-can"></i> Delete</button>
                           </a>
                         </td>
                       </tr>

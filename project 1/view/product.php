@@ -1,19 +1,20 @@
 <?php
 /**
  * Product / Service Management Page
- * Responsibility: Lists all products and services with CRUD operations (Add, Edit, View, Delete),
- *                 search, price display, tax calculations, and inventory tracking configuration.
  */
+
+/* ── Auth Guard ── */
+if (session_status() == PHP_SESSION_NONE) {
+  session_start();
+}
+if (!isset($_SESSION['user_id'])) {
+  header('Location: ../front/login.html');
+  exit;
+}
 
 $page_title = 'Products / Services - GoInvoice';
 $additional_css = ['main.css'];
 include '../includes/header.php';
-
-/* ── Auth Guard ── */
-if (!$is_logged_in) {
-  header('Location: ../front/login.html');
-  exit;
-}
 ?>
 <div class="section1">
   <div class="title">Product / Services</div>

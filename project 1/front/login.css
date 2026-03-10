@@ -4,17 +4,21 @@
   padding: 0;
   font-family: 'Segoe UI', sans-serif;
 }
+
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   animation: fadeInUp 1s ease-out;
 }
+
 .container {
   display: flex;
   width: 100%;
-  flex: 1;              /* take remaining height so footer sits at bottom */
+  flex: 1;
+  flex-wrap: wrap;
 }
+
 .left-section {
   background-color: #00b894;
   color: white;
@@ -23,6 +27,7 @@ body {
   position: relative;
   animation: slideInLeft 1s ease-out;
 }
+
 .dashboard-image {
   width: 100%;
   max-width: 600px;
@@ -33,22 +38,25 @@ body {
 .right-section {
   flex: 1;
   background-color: #f9f9f9;
-  padding: 4rem 2rem;
+  padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   animation: slideInRight 1s ease-out;
 }
+
 .right-section h1 {
   color: #2d3436;
   font-size: 2rem;
 }
+
 .right-section h2 {
   margin: 0.5rem 0;
   color: #2d3436;
   font-weight: 500;
 }
+
 .form {
   display: flex;
   flex-direction: column;
@@ -57,11 +65,13 @@ body {
   max-width: 350px;
   margin: 1rem 0;
 }
+
 .form input {
   padding: 0.8rem;
   border: 1px solid #ccc;
   border-radius: 5px;
 }
+
 .send-otp {
   background-color: #00b894;
   color: white;
@@ -79,6 +89,7 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4);
 }
+
 .login {
   background-color: #0984e3;
   color: white;
@@ -104,6 +115,7 @@ body {
   margin-top: 1rem;
   display: inline-block;
 }
+
 /* Footer Styles */
 .login-footer {
   background-color: #f8f9fa;
@@ -116,10 +128,28 @@ body {
 footer {
   font-size: 0.8rem;
   color: #888;
-  margin-top: 2rem;
+  margin-top: 1rem;
   text-align: center;
+  padding: 10px;
 }
-.login a, .send-otp a {
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .left-section {
+    display: none;
+    /* Hide illustrative part on small mobile to focus on form */
+  }
+
+  .right-section {
+    padding: 3rem 1rem;
+  }
+}
+
+.login a,
+.send-otp a {
   color: white;
   text-decoration: none;
 }

@@ -1,12 +1,16 @@
 <?php
 /**
  * Purchase Invoice Creation Form
- * Responsibility: Provides a comprehensive form for creating purchase invoices including
- *                 vendor selection, invoice details, product line items with GST calculations,
- *                 vendor bank details, QR code upload, and save/discard actions.
  */
 
-$page_title = 'Create Purchase Invoice';
+/* ── Auth Guard ── */
+if (session_status() == PHP_SESSION_NONE) {
+  session_start();
+}
+if (!isset($_SESSION['user_id'])) {
+  header('Location: ../front/login.html');
+  exit;
+}
 
 /* ── Legacy Action Redirect ── */
 if (isset($_GET['action']) && ($_GET['action'] === 'list_purchases' || $_GET['action'] === 'delete_purchase')) {
@@ -14,14 +18,9 @@ if (isset($_GET['action']) && ($_GET['action'] === 'list_purchases' || $_GET['ac
   exit;
 }
 
+$page_title = 'Create Purchase Invoice';
 $additional_css = ['main.css'];
 include '../includes/header.php';
-
-/* ── Auth Guard ── */
-if (!$is_logged_in) {
-  header('Location: ../front/login.html');
-  exit;
-}
 ?>
 
 <!-- Layout Wrapper -->

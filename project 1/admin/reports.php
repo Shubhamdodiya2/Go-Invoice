@@ -78,6 +78,19 @@ try {
     ];
   }
 
+  // 6. Sales Distribution by Product (for Pie Chart)
+  $productSalesQuery = $pdo->query("
+        SELECT 
+            IFNULL(p.name, 'Other') as name, 
+            SUM(ii.total_amount) as total 
+        FROM sales_invoice_items ii
+        LEFT JOIN products p ON ii.product_id = p.id
+        GROUP BY name
+        ORDER BY total DESC
+        LIMIT 5
+    ");
+  $productSalesData = $productSalesQuery->fetchAll(PDO::FETCH_ASSOC);
+
 }
 catch (PDOException $dbException) {
   error_log("Admin Reports Error: " . $dbException->getMessage());
@@ -91,6 +104,31 @@ catch (PDOException $dbException) {
   <link rel="stylesheet" href="reports.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js & html2pdf.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    /* ── PDF Export Styles ── */
+    @media print {
+      .sidebar, .topbar, #exportBtn, .dropdown-btn, .caret { display: none !important; }
+      .main { padding: 0 !important; margin: 0 !important; width: 100% !important; }
+      .app { display: block !important; }
+      .panel { break-inside: avoid; box-shadow: none !important; border: 1px solid #e5e7eb !important; }
+      .cards { grid-template-columns: repeat(4, 1fr) !important; }
+      .reports-grid { grid-template-columns: 1fr 1fr !important; }
+    }
+
+    /* Helper class applied during JS Export */
+    .is-exporting .sidebar, 
+    .is-exporting .topbar-right, 
+    .is-exporting #exportBtn,
+    .is-exporting .dropdown-btn { 
+      display: none !important; 
+    }
+    .is-exporting .main { width: 1000px !important; padding: 20px !important; }
+    .is-exporting .app { display: block !important; }
+    .is-exporting .panel { break-inside: avoid; margin-bottom: 20px; }
+  </style>
 </head>
 <body>
   <div class="app">
@@ -110,9 +148,9 @@ catch (PDOException $dbException) {
       </nav>
     </aside>
 
-    <main class="main">
+    <main class="main" id="reportContent">
       <header class="topbar">
-        <h1 class="page-title">Reports</h1>
+        <h1 class="page-title">Business Reports Detail</h1>
         <div class="topbar-right">
           <div class="user-info">
             <div class="user-avatar">AD</div>
@@ -151,8 +189,8 @@ catch (PDOException $dbException) {
       <section class="panel tax-summary-card">
         <div class="tax-summary-header">
           <div class="tax-summary-title">Tax Summary (<?php echo $currentYear; ?>)</div>
-          <button class="btn icon">
-            <span class="icon-download"></span>
+          <button class="btn icon" id="exportBtn">
+            <i class="fa-solid fa-file-pdf"></i>
             Export PDF
           </button>
         </div>
@@ -183,33 +221,96 @@ endforeach; ?>
         </div>
       </section>
 
-      <!-- Charts Section (Placeholder for now) -->
+      <!-- Charts Section -->
       <div class="reports-grid">
         <section class="panel">
           <div class="panel-header">
-            <h2 class="panel-title">Sales Report</h2>
-            <button class="dropdown-btn">Monthly <span class="caret"></span></button>
+            <h2 class="panel-title">Sales Distribution by Product</h2>
+            <button class="dropdown-btn">Top Products <span class="caret"></span></button>
           </div>
-          <div class="sales-placeholder" style="text-align: center; padding: 40px; color: #888;">
-            Chart Placeholder (Requires JS Chart Library)
+          <div class="chart-container" style="padding: 20px; height: 350px; display: flex; justify-content: center;">
+            <canvas id="salesChart"></canvas>
           </div>
         </section>
 
         <section class="panel">
           <div class="panel-header">
             <h2 class="panel-title">Expense Summary</h2>
-            <a class="link" href="#">Details</a>
           </div>
-          <div class="donut-wrapper" style="display:flex; justify-content:center; align-items:center; padding: 20px;">
-             <!-- Simple CSS Donut or Placeholder -->
+          <div class="donut-wrapper" style="display:flex; flex-direction: column; justify-content:center; align-items:center; padding: 40px;">
              <div style="text-align:center;">
-                <div style="font-size:24px; font-weight:bold;">₹<?php echo number_format($totalExpense, 0); ?></div>
-                <div style="color:#666;">Total Expenses</div>
+                <div style="font-size:32px; font-weight:bold; color: #2563eb;">₹<?php echo number_format($totalExpense, 0); ?></div>
+                <div style="color:#666; font-size: 14px; margin-top: 5px;">Total Business Expenses</div>
              </div>
+             <div style="margin-top: 20px; width: 100%; height: 10px; background: #f3f4f6; border-radius: 5px; overflow: hidden;">
+                <div style="width: <?php echo $totalRevenue > 0 ? min(100, ($totalExpense/$totalRevenue)*100) : 0; ?>%; height: 100%; background: #ef4444;"></div>
+             </div>
+             <div style="margin-top: 10px; font-size: 12px; color: #888;">Expense vs Revenue Ratio</div>
           </div>
         </section>
       </div>
     </main>
   </div>
+
+  <script>
+    // 1. Pie Chart Implementation
+    const productData = <?php echo json_encode($productSalesData); ?>;
+    
+    if (productData.length > 0) {
+      const ctx = document.getElementById('salesChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: productData.map(d => d.name),
+          datasets: [{
+            data: productData.map(d => d.total),
+            backgroundColor: [
+              '#2563eb', '#3b82f6', '#60a5fa', '#93c5fd', '#bfdbfe'
+            ],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false, // Better for PDF capture
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { padding: 20, usePointStyle: true, font: { family: 'Poppins', size: 12 } }
+            }
+          }
+        }
+      });
+    } else {
+      document.querySelector('.chart-container').innerHTML = '<div style="color: #888; padding-top: 50px;">No sales data available for chart</div>';
+    }
+
+    // 2. Export PDF Implementation
+    document.getElementById('exportBtn').addEventListener('click', function() {
+      const element = document.body;
+      const opt = {
+        margin: [10, 0],
+        filename: 'GoInvoice_Business_Report_' + new Date().toISOString().split('T')[0] + '.pdf',
+        image: { type: 'jpeg', quality: 1.0 },
+        html2canvas: { 
+          scale: 2, 
+          useCORS: true,
+          letterRendering: true,
+          backgroundColor: '#f1f3fb'
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+
+      // Apply export mode
+      document.body.classList.add('is-exporting');
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        // Remove export mode
+        document.body.classList.remove('is-exporting');
+      });
+    });
+  </script>
 </body>
 </html>

@@ -1,19 +1,20 @@
 <?php
 /**
  * Customer / Vendor Management Page
- * Responsibility: Lists all customers and vendors with CRUD operations (Add, Edit, View, Delete),
- *                 search, outstanding balance lookups, and type-based stat counts.
  */
+
+/* ── Auth Guard ── */
+if (session_status() == PHP_SESSION_NONE) {
+  session_start();
+}
+if (!isset($_SESSION['user_id'])) {
+  header('Location: ../front/login.html');
+  exit;
+}
 
 $page_title = 'Customer/Vendor - GoInvoice';
 $additional_css = ['main.css'];
 include '../includes/header.php';
-
-/* ── Auth Guard ── */
-if (!$is_logged_in) {
-  header('Location: ../front/login.html');
-  exit;
-}
 ?>
 
 <!-- ═══════════════════════════════════════════════════

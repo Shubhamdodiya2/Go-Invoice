@@ -1,21 +1,20 @@
 <?php
 /**
  * User Dashboard Page
- * Responsibility: Displays the authenticated user's operational overview including
- *                 sales/purchase totals, outstanding amounts, top products/customers,
- *                 profile completion tasks (logo, email verification, bank details),
- *                 and historical snapshots.
  */
+
+/* ── Auth Guard ── */
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+if (!isset($_SESSION['user_id'])) {
+    header('Location: ../front/login.html');
+    exit;
+}
 
 $page_title = 'Dashboard - GoInvoice';
 $additional_css = ['../view/main.css', '../view/dashbord.css'];
 include '../includes/header.php';
-
-/* ── Auth Guard ── */
-if (!$is_logged_in) {
-    header('Location: ../front/login.html');
-    exit;
-}
 
 /* ── Fetch Email Verification Status ── */
 require_once '../config/database.php';

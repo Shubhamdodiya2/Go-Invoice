@@ -1,31 +1,39 @@
-body{
+body {
     margin: 0;
     font-family: 'Poppins', sans-serif;
 }
+
 /*   h1 hedline and subline */
-.features-section h2{
+.features-section h2 {
     text-align: center;
-    font-size: 3rem;
+    font-size: clamp(2rem, 5vw, 3rem);
     margin-bottom: 10px;
     margin-top: 30px;
+    padding: 0 15px;
 }
-.features-section p{
+
+.features-section p {
     text-align: center;
-    font-size:  1.7rem;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
     color: #999;
     margin-bottom: 40px;
+    padding: 0 15px;
 }
+
 /*   colums of the divs */
-.features-grid{
+.features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* responsive cells */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    /* responsive cells */
     padding: 2rem;
     gap: 24px;
     margin: 32px clamp(12px, 5vw, 80px);
 }
-.feature-card{
+
+.feature-card {
     min-height: 15rem;
-    width: 100%; /* take full cell width */
+    width: 100%;
+    /* take full cell width */
     background-color: #fff;
     border-radius: 5px;
     padding: 5px;
@@ -34,18 +42,21 @@ body{
     text-align: left;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     animation: fadeInUp 0.6s ease-out;
-    overflow: hidden; /* prevent inner overflow */
+    overflow: hidden;
+    /* prevent inner overflow */
 }
 
 .feature-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
     border-color: #4ac08a;
 }
-.feature-icon{
+
+.feature-icon {
     font-size: 3rem;
     color: #5bda9a;
-    transition: transform 0.25s ease, color 0.25s ease; /* subtle hover effect */
+    transition: transform 0.25s ease, color 0.25s ease;
+    /* subtle hover effect */
 }
 
 .feature-card:hover .feature-icon {

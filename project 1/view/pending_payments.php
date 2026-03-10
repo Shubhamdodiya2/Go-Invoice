@@ -1,17 +1,16 @@
 <?php
-/**
- * Pending Credit Payments Page
- * Responsibility: Displays all outstanding credit invoices and provides an email reminder modal to notify customers.
- */
+/* ── Auth Guard ── */
+if (session_status() == PHP_SESSION_NONE) {
+  session_start();
+}
+if (!isset($_SESSION['user_id'])) {
+  header('Location: ../front/login.html');
+  exit;
+}
 
 $page_title = 'Pending Payments - GoInvoice';
 $additional_css = ['main.css'];
 include '../includes/header.php';
-
-if (!$is_logged_in) {
-  header('Location: ../front/login.html');
-  exit;
-}
 ?>
 <div class="section1">
   <div class="title">Pending Credit Payments</div>

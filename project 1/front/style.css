@@ -655,12 +655,161 @@ body {
 } */
 
 /* Responsive adjustments */
-@media (max-width: 768px) {
-  .zigzag-features .row {
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    margin-bottom: 2rem;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+    margin-left: 0;
+  }
+
+  .hero-text p {
+    margin-left: 0;
+  }
+
+  .cta-btn {
+    margin-left: 0;
+  }
+
+  .hero-image img {
+    margin-right: 0;
+    max-width: 90%;
+  }
+
+  .section {
+    flex-direction: column;
+    padding: 3rem 1rem;
+  }
+
+  .section-left {
+    padding-right: 0;
+    margin-bottom: 2rem;
     text-align: center;
   }
 
+  .section-right {
+    width: 100%;
+  }
+
+  .info-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-section img {
+    margin-right: 0;
+    max-height: 400px;
+    order: -1;
+  }
+
+  .info-section .text h2,
+  .info-section .text p,
+  .ctabtn1 {
+    margin-left: 0;
+  }
+
+  .banner {
+    width: auto !important;
+    margin: 10px 15px !important;
+    padding: 20px !important;
+    text-align: center;
+    justify-content: center !important;
+  }
+
+  .banner-left h2 {
+    font-size: 28px !important;
+  }
+
+  .banner-right {
+    margin-right: 0 !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+
+  .device-img {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  .navbar-brand p {
+    font-size: 1.2rem;
+  }
+
+  .zigzag-features .row {
+    text-align: center;
+    margin-bottom: 3rem !important;
+  }
+
   .zigzag-features .col-md-6 {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-column {
+    flex: 1 1 100%;
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .icon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-container11,
+  .outstanding-container,
+  .dashboard {
+    margin: 10px 15px !important;
+  }
+
+  .profile-card {
+    margin: 10px 15px !important;
+    padding: 15px !important;
+  }
+
+  .profile-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .top-bar-action {
+    margin-right: 15px !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+
+  .zigzag-features h3 {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    width: 100% !important;
   }
 }

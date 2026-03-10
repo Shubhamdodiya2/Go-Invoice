@@ -1,19 +1,16 @@
 <?php
-/**
- * Inward Payment Creation Form
- * Responsibility: Allows users to record a new inward payment by selecting a customer,
- *                 entering payment amount, method, date, and optional reference/notes.
- */
+/* ── Auth Guard ── */
+if (session_status() == PHP_SESSION_NONE) {
+  session_start();
+}
+if (!isset($_SESSION['user_id'])) {
+  header('Location: ../front/login.html');
+  exit;
+}
 
 $page_title = 'Create Payment';
 $additional_css = ['main.css'];
 include '../includes/header.php';
-
-/* ── Auth Guard ── */
-if (!$is_logged_in) {
-  header('Location: ../front/login.html');
-  exit;
-}
 ?>
 
 <div class="container-product" style="max-width:980px;margin:20px auto;">
