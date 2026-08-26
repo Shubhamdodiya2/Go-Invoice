@@ -1,0 +1,288 @@
+/* blog.css - GoInvoice Blog Page Styles */
+
+/* Blog Hero Section */
+.blog-hero {
+  background: linear-gradient(135deg, #0067AF 0%, #004b80 100%);
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(244, 161, 36, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.blog-hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.blog-hero p {
+  font-size: 1.25rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* Category Filter Badges */
+.category-filter {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: -1.5rem auto 3rem auto;
+  position: relative;
+  z-index: 10;
+  flex-wrap: wrap;
+  max-width: 800px;
+}
+
+.filter-btn {
+  background: white;
+  color: #2c3e50;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  color: #0067AF;
+}
+
+.filter-btn.active {
+  background: #f4a124;
+  color: white;
+  border-color: #f4a124;
+  box-shadow: 0 4px 10px rgba(244, 161, 36, 0.3);
+}
+
+/* Blog Cards */
+.blog-card {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.blog-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 97, 175, 0.08);
+  border-color: rgba(0, 103, 175, 0.15);
+}
+
+.blog-image-placeholder {
+  height: 200px;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.blog-image-placeholder i {
+  font-size: 3rem;
+  color: #0067AF;
+  opacity: 0.7;
+  transition: transform 0.3s ease;
+}
+
+.blog-card:hover .blog-image-placeholder i {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.blog-category-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(0, 103, 175, 0.9);
+  color: white;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.blog-card-content {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.blog-meta {
+  font-size: 0.85rem;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.blog-meta i {
+  margin-right: 4px;
+}
+
+.blog-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2c3e50;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  transition: color 0.3s ease;
+}
+
+.blog-card:hover .blog-title {
+  color: #0067AF;
+}
+
+.blog-summary {
+  color: #6c757d;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.blog-read-more {
+  color: #0067AF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  transition: color 0.3s ease;
+}
+
+.blog-read-more:hover {
+  color: #f4a124;
+}
+
+.blog-read-more i {
+  transition: transform 0.2s ease;
+}
+
+.blog-read-more:hover i {
+  transform: translateX(4px);
+}
+
+/* Featured Blog Post (Hero Blog Card) */
+.featured-blog-section {
+  margin-bottom: 4rem;
+}
+
+.featured-blog-card {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.featured-blog-card:hover {
+  box-shadow: 0 20px 40px rgba(0, 97, 175, 0.08);
+  border-color: rgba(0, 103, 175, 0.15);
+}
+
+.featured-blog-image {
+  min-height: 350px;
+  background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.featured-blog-image i {
+  font-size: 5rem;
+  color: #0067AF;
+  opacity: 0.7;
+}
+
+.featured-badge {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: #f4a124;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal styling overrides */
+.modal-content {
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header-gradient {
+  background: linear-gradient(135deg, #0067AF 0%, #004b80 100%);
+  color: white;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding: 2rem;
+}
+
+.modal-header-gradient .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.modal-body-content {
+  padding: 2.5rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+.modal-body-content h4 {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-body-content p {
+  margin-bottom: 1.5rem;
+}
+
+.modal-body-content ul, .modal-body-content ol {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.modal-body-content li {
+  margin-bottom: 0.5rem;
+}

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - GoInvoice</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="blog.css" />
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="../images/invoicelogo.png" width="100" height="100" class="d-inline-block align-text-top"
+          alt="GoInvoice Logo">
+        <p>GoInvoice</p>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse ms-5" id="navbarNavAltMarkup">
+        <div class="navbar-nav ms-5">
+          <a class="nav-link" href="index.html"><b>Home</b></a>
+          <a class="nav-link" href="feactures.html"><b>Features</b></a>
+          <a class="nav-link" href="patner.html"><b>Partner</b></a>
+          <a class="nav-link" href="about.html"><b>About</b></a>
+          <a class="nav-link" href="blog.html"><b>Blog</b></a>
+          <a class="nav-link" href="contact.html"><b>Contact Us</b></a>
+        </div>
+
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link btn btn-primary" href="login.html">Login</a>
+          <a class="nav-link btn btn-primary" href="singup.html">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Blog Hero Section -->
+  <header class="blog-hero">
+    <div class="container d-block">
+      <span class="badge bg-warning text-dark mb-3 px-3 py-2 fw-bold text-uppercase" style="letter-spacing: 1px;">Insights & Guides</span>
+      <h1>GoInvoice Blog</h1>
+      <p>Your ultimate resource for invoicing tips, tax guidelines, financial compliance, and growing your business digitially.</p>
+    </div>
+  </header>
+
+  <!-- Category Filter Bar -->
+  <div class="container my-5">
+    <div class="category-filter">
+      <button class="filter-btn active" onclick="filterCategory('all')">All Articles</button>
+      <button class="filter-btn" onclick="filterCategory('gst')">GST & Taxes</button>
+      <button class="filter-btn" onclick="filterCategory('compliance')">Compliance</button>
+      <button class="filter-btn" onclick="filterCategory('tips')">Business Tips</button>
+      <button class="filter-btn" onclick="filterCategory('finance')">Finance</button>
+    </div>
+
+    <!-- Featured Blog Post (Blog #1) -->
+    <div class="featured-blog-section blog-item" data-category="gst" id="blog1">
+      <div class="featured-blog-card">
+        <div class="row g-0">
+          <div class="col-lg-6">
+            <div class="featured-blog-image">
+              <span class="featured-badge">Featured</span>
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+          </div>
+          <div class="col-lg-6 d-flex flex-column justify-content-center p-4 p-md-5">
+            <div class="blog-meta">
+              <span><i class="fa-solid fa-calendar-days"></i> August 25, 2026</span>
+              <span><i class="fa-solid fa-clock"></i> 5 min read</span>
+            </div>
+            <h2 class="fw-bold mb-3" style="color: #2c3e50;">GST Simplified: How to Generate Compliant Invoices</h2>
+            <p class="text-muted mb-4 lead" style="font-size: 1.05rem;">Creating GST-compliant invoices doesn't have to be complicated. Learn the essential fields required by the tax department and how automation can protect you from compliance issues.</p>
+            <button class="btn btn-primary px-4 py-2 align-self-start hover-lift" data-bs-toggle="modal" data-bs-target="#blogModal1" style="background-color: #0067AF; border: none; font-weight: 600;">
+              Read Full Article <i class="fa-solid fa-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog Post Grid -->
+    <div class="row g-4 mb-5">
+      <!-- Blog #2 -->
+      <div class="col-md-6 blog-item" data-category="compliance" id="blog2">
+        <div class="blog-card">
+          <div class="blog-image-placeholder">
+            <span class="blog-category-tag">Compliance</span>
+            <i class="fa-solid fa-truck-moving"></i>
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-meta">
+              <span><i class="fa-solid fa-calendar-days"></i> August 22, 2026</span>
+              <span><i class="fa-solid fa-clock"></i> 6 min read</span>
+            </div>
+            <h3 class="blog-title">E-Way Bills & E-Invoicing: The Complete Guide</h3>
+            <p class="blog-summary">An in-depth look at current E-Way bill regulations and E-Invoices in India, who needs them, and how GoInvoice generates them automatically in just one click.</p>
+            <a href="#" class="blog-read-more" data-bs-toggle="modal" data-bs-target="#blogModal2">Read Article <i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog #3 -->
+      <div class="col-md-6 blog-item" data-category="tips" id="blog3">
+        <div class="blog-card">
+          <div class="blog-image-placeholder">
+            <span class="blog-category-tag">Business Tips</span>
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-meta">
+              <span><i class="fa-solid fa-calendar-days"></i> August 18, 2026</span>
+              <span><i class="fa-solid fa-clock"></i> 4 min read</span>
+            </div>
+            <h3 class="blog-title">5 Common Invoicing Mistakes Small Businesses Make</h3>
+            <p class="blog-summary">From delayed billing and typo errors to incorrect tax calculations, learn how to easily avoid the top invoicing pitfalls that hurt cash flow.</p>
+            <a href="#" class="blog-read-more" data-bs-toggle="modal" data-bs-target="#blogModal3">Read Article <i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog #4 -->
+      <div class="col-md-6 blog-item" data-category="tips" id="blog4">
+        <div class="blog-card">
+          <div class="blog-image-placeholder">
+            <span class="blog-category-tag">Technology</span>
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-meta">
+              <span><i class="fa-solid fa-calendar-days"></i> August 14, 2026</span>
+              <span><i class="fa-solid fa-clock"></i> 5 min read</span>
+            </div>
+            <h3 class="blog-title">Why Cloud Billing is a Game Changer for Retailers</h3>
+            <p class="blog-summary">Discover how accessing your billing data safely from anywhere helps streamline inventory, track real-time sales, and secure customer records against data loss.</p>
+            <a href="#" class="blog-read-more" data-bs-toggle="modal" data-bs-target="#blogModal4">Read Article <i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog #5 -->
+      <div class="col-md-6 blog-item" data-category="finance" id="blog5">
+        <div class="blog-card">
+          <div class="blog-image-placeholder">
+            <span class="blog-category-tag">Finance</span>
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-meta">
+              <span><i class="fa-solid fa-calendar-days"></i> August 10, 2026</span>
+              <span><i class="fa-solid fa-clock"></i> 4 min read</span>
+            </div>
+            <h3 class="blog-title">How to Improve Cash Flow with Automatic Reminders</h3>
+            <p class="blog-summary">Tired of chasing down unpaid invoices? Learn how setting up polite, automated email and WhatsApp payment reminders can speed up your collections by up to 40%.</p>
+            <a href="#" class="blog-read-more" data-bs-toggle="modal" data-bs-target="#blogModal5">Read Article <i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG ARTICLE MODALS -->
+
+  <!-- Modal Blog #1 -->
+  <div class="modal fade" id="blogModal1" tabindex="-1" aria-labelledby="blogModalLabel1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header modal-header-gradient">
+          <div>
+            <span class="badge bg-warning text-dark mb-2">GST & Taxes</span>
+            <h3 class="modal-title fw-bold" id="blogModalLabel1">GST Simplified: How to Generate Compliant Invoices</h3>
+            <p class="mb-0 small"><i class="fa-solid fa-calendar-days me-1"></i> Published August 25, 2026 | 5 min read</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body modal-body-content">
+          <p class="lead">Creating GST-compliant invoices is crucial for any business registered under the Goods and Services Tax (GST) regime in India. A compliant invoice ensures that tax credits flow smoothly and helps avoid audits, warnings, or penalties.</p>
+          
+          <h4>1. What constitutes a GST-compliant invoice?</h4>
+          <p>Under GST rules, your invoice must clearly feature specific information. If any of these fields are missing, the invoice may be deemed invalid:</p>
+          <ul>
+            <li><strong>Supplier details:</strong> Name, address, and GSTIN of the supplier.</li>
+            <li><strong>Consecutive serial number:</strong> A unique invoice number containing only alphabets, numerals, or special characters.</li>
+            <li><strong>Date of issue:</strong> The date the invoice is created.</li>
+            <li><strong>Recipient details:</strong> Name, address, and GSTIN of the buyer (if registered).</li>
+            <li><strong>HSN/SAC Code:</strong> Harmonized System of Nomenclature (HSN) for goods or Services Accounting Code (SAC) for services.</li>
+            <li><strong>Description of Goods/Services:</strong> Clearly stating what is being billed.</li>
+            <li><strong>Value & Taxes:</strong> The taxable value, CGST/SGST/IGST rates, and the total tax amount.</li>
+          </ul>
+
+          <h4>2. The power of automation in GST invoicing</h4>
+          <p>Manually checking GST numbers, HSN codes, and tax rates is exhausting and prone to calculations errors. By switching to a dedicated GST billing software like <strong>GoInvoice</strong>, you gain significant advantages:</p>
+          <ul>
+            <li><strong>Automated GSTIN Verification:</strong> Type the buyer's GST number, and GoInvoice fetches the business legal name and address directly from the government portal.</li>
+            <li><strong>Error-free calculations:</strong> Tax rates (CGST, SGST, and IGST) are calculated and rounded automatically.</li>
+            <li><strong>Professional template:</strong> Clean, clear layouts that build trust with your clients and vendors.</li>
+          </ul>
+          
+          <div class="p-3 my-4 rounded-3 text-center" style="background-color: #e3f2fd; border-left: 5px solid #0067AF;">
+            <p class="mb-2 fw-bold text-primary">Get Started Today!</p>
+            <p class="small mb-0 text-muted">Join thousands of businesses using GoInvoice to simplify their tax filings. <a href="singup.html" class="fw-bold text-decoration-none">Create a Free Account &rarr;</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Blog #2 -->
+  <div class="modal fade" id="blogModal2" tabindex="-1" aria-labelledby="blogModalLabel2" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header modal-header-gradient">
+          <div>
+            <span class="badge bg-warning text-dark mb-2">Compliance</span>
+            <h3 class="modal-title fw-bold" id="blogModalLabel2">E-Way Bills & E-Invoicing: The Complete Guide</h3>
+            <p class="mb-0 small"><i class="fa-solid fa-calendar-days me-1"></i> Published August 22, 2026 | 6 min read</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body modal-body-content">
+          <p class="lead">GST regulations in India are shifting towards real-time reporting. For businesses moving goods or crossing specific revenue thresholds, E-Way bills and E-Invoices are no longer optional—they are mandatory.</p>
+          
+          <h4>1. Understanding E-Way Bills</h4>
+          <p>An E-Way Bill (Electronic Way Bill) is a document generated electronically for movement of goods worth more than ₹50,000 (though thresholds vary by state) within a state or across states. It ensures that goods are tracked and compliant during transit.</p>
+          
+          <h4>2. The Rise of E-Invoicing</h4>
+          <p>E-Invoicing is a system where B2B invoices are uploaded electronically and authenticated by the Invoice Registration Portal (IRP). The IRP issues a unique Invoice Reference Number (IRN) and a signed QR code. The threshold for mandatory E-invoicing has continuously reduced, bringing medium and small businesses under its scope.</p>
+
+          <h4>3. How GoInvoice simplifies this complex task</h4>
+          <p>Instead of manually logging into separate governmental portals, copying invoice data, and printing out forms, GoInvoice integrates directly with the GST network. This allows you to:</p>
+          <ol>
+            <li>Create your B2B invoice in the software.</li>
+            <li>Click <strong>"Generate E-Invoice"</strong> or <strong>"Generate E-Way Bill"</strong>.</li>
+            <li>Receive the signed QR code and IRN instantly on the invoice without leaving the dashboard.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Blog #3 -->
+  <div class="modal fade" id="blogModal3" tabindex="-1" aria-labelledby="blogModalLabel3" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header modal-header-gradient">
+          <div>
+            <span class="badge bg-warning text-dark mb-2">Business Tips</span>
+            <h3 class="modal-title fw-bold" id="blogModalLabel3">5 Common Invoicing Mistakes Small Businesses Make</h3>
+            <p class="mb-0 small"><i class="fa-solid fa-calendar-days me-1"></i> Published August 18, 2026 | 4 min read</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body modal-body-content">
+          <p class="lead">An invoice is more than just a request for payment—it is a critical business document that affects your brand image and cash flow. Yet, many small business owners make preventable mistakes that lead to delayed payments.</p>
+          
+          <h4>Mistake #1: Delaying Invoicing</h4>
+          <p>The longer you wait to bill your client, the longer you will wait to get paid. Establish a habit of sending invoices immediately upon project completion or product delivery.</p>
+
+          <h4>Mistake #2: Vague Descriptions of Work</h4>
+          <p>If a client looks at an invoice and doesn't understand what they are paying for, they will call or email for clarification, stalling the payment process. Use clear line items describing exactly what was delivered.</p>
+
+          <h4>Mistake #3: Missing Payment Terms</h4>
+          <p>Do not assume the customer knows when to pay. Explicitly state the payment terms (e.g., "Due on Receipt" or "Net 15 days") and mention payment methods (bank info, UPI ID).</p>
+
+          <h4>Mistake #4: Incorrect Tax and Math Calculations</h4>
+          <p>Incorrect calculation can delay payments by weeks as invoices have to be cancelled, revised, and reissued. Manual spreadsheets are prone to these errors; automated systems calculate math accurately.</p>
+
+          <h4>Mistake #5: Not Following Up on Unpaid Invoices</h4>
+          <p>Busy clients often overlook invoices. Failing to follow up regularly is the top reason invoices remain unpaid. Use software to send polite automatic reminders.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Blog #4 -->
+  <div class="modal fade" id="blogModal4" tabindex="-1" aria-labelledby="blogModalLabel4" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header modal-header-gradient">
+          <div>
+            <span class="badge bg-warning text-dark mb-2">Technology</span>
+            <h3 class="modal-title fw-bold" id="blogModalLabel4">Why Cloud Billing is a Game Changer for Retailers</h3>
+            <p class="mb-0 small"><i class="fa-solid fa-calendar-days me-1"></i> Published August 14, 2026 | 5 min read</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body modal-body-content">
+          <p class="lead">Traditional desktop billing software binds you to a single office computer. If that machine crashes, your business halts. Cloud-based billing software changes everything.</p>
+          
+          <h4>1. Access Data Anywhere, Anytime</h4>
+          <p>Whether you are at your retail store, at home, or traveling, you can log in, check sales, and issue invoices from your smartphone, laptop, or tablet. Real-time access means you never lose track of sales.</p>
+          
+          <h4>2. Complete Data Security & Backups</h4>
+          <p>With cloud systems, your invoices, customer data, and accounting records are encrypted and stored safely. Hard-drive crashes, theft, or office emergencies won't affect your records. Automated daily backups ensure your data is always safe.</p>
+
+          <h4>3. Multi-user Access and Permissions</h4>
+          <p>Assign limited permissions to your staff. They can generate invoices for customers while keeping sensitive sales figures, tax details, and settings accessible only to you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Blog #5 -->
+  <div class="modal fade" id="blogModal5" tabindex="-1" aria-labelledby="blogModalLabel5" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header modal-header-gradient">
+          <div>
+            <span class="badge bg-warning text-dark mb-2">Finance</span>
+            <h3 class="modal-title fw-bold" id="blogModalLabel5">How to Improve Cash Flow with Automatic Reminders</h3>
+            <p class="mb-0 small"><i class="fa-solid fa-calendar-days me-1"></i> Published August 10, 2026 | 4 min read</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body modal-body-content">
+          <p class="lead">Healthy cash flow is the lifeblood of any business. Yet, chasing clients for late payments is one of the most frustrating parts of running a business. Here is how automatic reminders solve this issue.</p>
+          
+          <h4>1. Reduce the awkwardness</h4>
+          <p>It can feel uncomfortable to constantly ask clients for money. Automated reminders depersonalize the request, maintaining healthy, professional client relationships.</p>
+
+          <h4>2. Consistency pays off</h4>
+          <p>Clients are busy. A gentle email or WhatsApp reminder sent 3 days before the invoice is due, on the due date, and 3 days after the due date ensures your invoice stays at the top of their inbox.</p>
+
+          <h4>3. Integrated UPI QR codes</h4>
+          <p>Combine reminders with convenience. Printing a dynamic UPI QR code on the invoice allows the client to scan and pay instantly from any UPI app, removing any barriers or delays in transferring funds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h2>Get in touch</h2>
+        <p><strong>Sales & Support</strong></p>
+        <p class="whatsapp"><img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="WhatsApp Icon"
+            width="20"> 012–345–6789</p>
+        <p>(10 AM To 7 PM - Everyday)</p>
+        <p><b>Email</b></p>
+        <p>help@Goinvoice.com</p>
+        <p><b>Follow us</b></p>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/color/48/facebook-new.png" alt="Facebook" /></a>
+          <a href="#"><img src="https://img.icons8.com/color/48/instagram-new--v1.png" alt="Instagram" /></a>
+          <a href="#"><img src="https://img.icons8.com/color/48/linkedin.png" alt="LinkedIn" /></a>
+          <a href="#"><img src="https://img.icons8.com/color/48/twitterx.png" alt="Twitter" /></a>
+          <a href="#"><img src="https://img.icons8.com/color/48/youtube-play.png" alt="YouTube" /></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="feactures.html">Features</a></li>
+          <li><a href="patner.html">Partner</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Account & Support</h3>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="singup.html">Register</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Top Five Blogs</h3>
+        <ul>
+          <li><a href="blog.html#blog1">GST Simplified Guide</a></li>
+          <li><a href="blog.html#blog2">E-Way Bills Guide</a></li>
+          <li><a href="blog.html#blog3">Avoiding Invoicing Mistakes</a></li>
+          <li><a href="blog.html#blog4">Benefits of Cloud Billing</a></li>
+          <li><a href="blog.html#blog5">Automatic Reminders Tips</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Filters blog items based on category
+     * @param {string} category 
+     */
+    function filterCategory(category) {
+      // Toggle active state on buttons
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      const eventTarget = window.event ? window.event.target : null;
+      if (eventTarget && eventTarget.classList.contains('filter-btn')) {
+        eventTarget.classList.add('active');
+      } else {
+        // Find matching button by text/onclick if called programmatically
+        buttons.forEach(btn => {
+          if (category === 'all' && btn.textContent.includes('All')) btn.classList.add('active');
+          else if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(category)) btn.classList.add('active');
+        });
+      }
+
+      // Show/Hide items
+      const items = document.querySelectorAll('.blog-item');
+      items.forEach(item => {
+        if (category === 'all') {
+          item.style.display = 'block';
+          if (item.classList.contains('col-md-6')) {
+            item.className = 'col-md-6 blog-item'; // Restore Grid column width
+          }
+        } else {
+          if (item.getAttribute('data-category') === category) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        }
+      });
+    }
+
+    // Auto-open modal on hash link matching a blog ID
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const blogId = hash.substring(1); // remove '#'
+        const blogElement = document.getElementById(blogId);
+        if (blogElement) {
+          // Find read more button/link inside that blog element
+          const modalTrigger = blogElement.querySelector('[data-bs-toggle="modal"]');
+          if (modalTrigger) {
+            // Scroll to the card
+            blogElement.scrollIntoView({ behavior: 'smooth' });
+            // Click to open modal
+            setTimeout(() => {
+              modalTrigger.click();
+            }, 800);
+          }
+        }
+      }
+    });
+
+    // Hash change handler (in case user clicks footer links on the blog page itself)
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const blogId = hash.substring(1);
+        const blogElement = document.getElementById(blogId);
+        if (blogElement) {
+          const modalTrigger = blogElement.querySelector('[data-bs-toggle="modal"]');
+          if (modalTrigger) {
+            blogElement.scrollIntoView({ behavior: 'smooth' });
+            modalTrigger.click();
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+
+</html>

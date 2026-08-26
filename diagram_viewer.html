@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go-Invoice | System Activity Diagrams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #e0e7ff;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --sidebar-bg: rgba(255, 255, 255, 0.8);
+            --card-bg: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Glassmorphic Sidebar */
+        .sidebar {
+            width: 300px;
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .logo-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            scroll-behavior: smooth;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title-group h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .title-group p {
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        .diagram-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+            position: relative;
+        }
+
+        .diagram-section {
+            display: none;
+            width: 100%;
+        }
+
+        .diagram-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-card {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .info-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            font-size: 0.875rem;
+            color: #475569;
+        }
+
+        .info-card li {
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-dot"></div>
+            Go-Invoice
+        </div>
+        <nav class="nav">
+            <a href="#auth" class="nav-item active" onclick="showDiagram('auth', this)">
+                <i class="fa-solid fa-shield-halved"></i>
+                User Authentication
+            </a>
+            <a href="#customer" class="nav-item" onclick="showDiagram('customer', this)">
+                <i class="fa-solid fa-users"></i>
+                Customer Management
+            </a>
+            <a href="#invoice" class="nav-item" onclick="showDiagram('invoice', this)">
+                <i class="fa-solid fa-file-invoice"></i>
+                Sales Invoice
+            </a>
+            <a href="#payment" class="nav-item" onclick="showDiagram('payment', this)">
+                <i class="fa-solid fa-credit-card"></i>
+                Payment Record
+            </a>
+            <a href="#product" class="nav-item" onclick="showDiagram('product', this)">
+                <i class="fa-solid fa-box-open"></i>
+                Product Catalog
+            </a>
+        </nav>
+        <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,0.05);">
+            <p style="font-size: 0.75rem; color: #94a3b8; line-height: 1.5;">
+                Accurate flow diagrams based on system source code.
+            </p>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <div class="title-group">
+                <h1 id="diagram-title">User Authentication</h1>
+                <p id="diagram-subtitle">Activity flow for administrator login and session management.</p>
+            </div>
+            <button onclick="window.print()" style="padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid #e2e8f0; background: white; cursor: pointer; color: #64748b; font-weight: 500;">
+                <i class="fa-solid fa-print"></i> Print
+            </button>
+        </header>
+
+        <div class="diagram-container">
+            <!-- Auth Diagram -->
+            <div id="auth" class="diagram-section active">
+                <div class="info-card">
+                    <h4>Implementation Details</h4>
+                    <ul>
+                        <li>Logic source: <code>admin/login.php</code></li>
+                        <li>Checks both hardcoded Super Admin and <code>users</code> database table.</li>
+                        <li>Session establishing for state management.</li>
+                    </ul>
+                </div>
+                <pre class="mermaid">
+                flowchart TD
+                    Start([Start]) --> Open(Open Login Page)
+                    Open --> Input[/Enter Credentials/]
+                    Input --> Valid{Empty Check}
+                    Valid -- NO --> Er1[Show Required Error]
+                    Er1 --> Input
+                    Valid -- YES --> AdminCheck{Super Admin?}
+                    AdminCheck -- YES --> Session[Start Admin Session]
+                    AdminCheck -- NO --> DBCheck{Database Lookup}
+                    DBCheck -- Match --> Session
+                    DBCheck -- No Match --> Er2[Show Invalid Error]
+                    Er2 --> Input
+                    Session --> Redirect(Redirect to Dashboard)
+                    Redirect --> Stop([End])
+                </pre>
+            </div>
+
+            <!-- Customer Diagram -->
+            <div id="customer" class="diagram-section">
+                <div class="info-card">
+                    <h4>Operations Covered</h4>
+                    <ul>
+                        <li>Search and Filtering by status.</li>
+                        <li>Active/Inactive state toggling.</li>
+                        <li>Profile view and administrative deletion.</li>
+                    </ul>
+                </div>
+                <pre class="mermaid">
+                flowchart TD
+                    Start([Start]) --> List(Load Customer List)
+                    List --> Search[/Search/Filter/]
+                    Search --> Choice{Select Action}
+                    Choice -- View --> Details(Open user_details.php)
+                    Choice -- Status --> Toggle[Update status in DB]
+                    Choice -- Delete --> Confirm{Confirm?}
+                    Confirm -- YES --> Delete[Delete from users table]
+                    Confirm -- NO --> List
+                    Toggle --> Refresh(Refresh Page)
+                    Delete --> Refresh
+                    Refresh --> List
+                    Details --> List
+                </pre>
+            </div>
+
+            <!-- Invoice Diagram -->
+            <div id="invoice" class="diagram-section">
+                <div class="info-card">
+                    <h4>Business Logic</h4>
+                    <ul>
+                        <li>Itemized billing with automated GST calculation.</li>
+                        <li>Real-time financial summary updates.</li>
+                        <li>Atomic transaction for invoice and items.</li>
+                    </ul>
+                </div>
+                <pre class="mermaid">
+                flowchart TD
+                    Start([Start]) --> Form(Open Invoice Form)
+                    Form --> Cust[/Select Customer/]
+                    Cust --> Item[/Add Product Item/]
+                    Item --> Calc[Recalculate Totals]
+                    Calc --> AddMore{Add More?}
+                    AddMore -- YES --> Item
+                    AddMore -- NO --> Pay[/Enter Payment Details/]
+                    Pay --> Action{Click Save}
+                    Action -- YES --> DB[Store in sales_invoices/items]
+                    DB --> Success{Success?}
+                    Success -- YES --> Done(Redirect to List)
+                    Success -- NO --> Error[Show DB Error]
+                    Error --> Form
+                    Done --> Stop([End])
+                </pre>
+            </div>
+
+            <!-- Payment Diagram -->
+            <div id="payment" class="diagram-section">
+                <div class="info-card">
+                    <h4>Financial Tracking</h4>
+                    <ul>
+                        <li>Supports Cash, Credit, Online, and Cheque.</li>
+                        <li>Automatic status update for linked invoices.</li>
+                    </ul>
+                </div>
+                <pre class="mermaid">
+                flowchart TD
+                    Start([Start]) --> Input[/Enter Payment Data/]
+                    Input --> Valid{Validate Input}
+                    Valid -- NO --> Error[Show Validation Error]
+                    Error --> Input
+                    Valid -- YES --> Save[Insert into payments table]
+                    Save --> Linked{Has Invoice?}
+                    Linked -- YES --> Upd[Update Invoice Status]
+                    Linked -- NO --> Msg[Show Success Message]
+                    Upd --> Msg
+                    Msg --> Stop([End])
+                </pre>
+            </div>
+
+            <!-- Product Diagram -->
+            <div id="product" class="diagram-section">
+                <div class="info-card">
+                    <h4>Inventory Management</h4>
+                    <ul>
+                        <li>Product master editing and stock tracking.</li>
+                        <li>Safety check for deletion of referenced products.</li>
+                    </ul>
+                </div>
+                <pre class="mermaid">
+                flowchart TD
+                    Start([Start]) --> List(View Product Table)
+                    List --> Choice{Select Action}
+                    Choice -- Edit --> Modal(Open Edit Modal)
+                    Modal --> Save[Update product in DB]
+                    Save --> Refresh(Refresh List)
+                    Choice -- Delete --> Check{Ref check?}
+                    Check -- Used --> Warn[Show Warning]
+                    Check -- Free --> Del[Delete Record]
+                    Del --> Refresh
+                    Refresh --> List
+                </pre>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#4f46e5',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#4f46e5',
+                lineColor: '#64748b',
+                secondaryColor: '#eff6ff',
+                tertiaryColor: '#fff'
+            }
+        });
+
+        function showDiagram(id, el) {
+            // Update Nave
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+
+            // Update Sections
+            document.querySelectorAll('.diagram-section').forEach(section => section.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            // Update Titles
+            const titles = {
+                'auth': ['User Authentication', 'Activity flow for administrator login and session management.'],
+                'customer': ['Customer Management', 'Flow for viewing, editing, and managing user profiles.'],
+                'invoice': ['Sales Invoice', 'Logic for generating itemized invoices and calculating taxes.'],
+                'payment': ['Payment Record', 'Workflow for recording financial transactions and updating balances.'],
+                'product': ['Product Catalog', 'Process for maintaining inventory and product master data.']
+            };
+
+            document.getElementById('diagram-title').innerText = titles[id][0];
+            document.getElementById('diagram-subtitle').innerText = titles[id][1];
+            
+            // Re-render Mermaid
+            mermaid.init(undefined, ".diagram-section.active .mermaid");
+        }
+    </script>
+</body>
+</html>

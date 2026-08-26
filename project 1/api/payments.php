@@ -84,9 +84,24 @@ if ($method === 'POST') {
 }
 
 if ($method === 'GET') {
-    // Simple list of payments for current user
-    $stmt = $db->prepare("SELECT p.*, c.name AS customer_name FROM payments p LEFT JOIN customers c ON c.id = p.customer_id WHERE p.user_id = ? ORDER BY p.id DESC LIMIT 200");
-    $stmt->execute([$user_id]);
+    $statusFilter = isset($_GET['status']) ? trim($_GET['status']) : '';
+    if ($statusFilter !== '') {
+        $stmt = $db->prepare("SELECT p.*, c.name AS customer_name, si.invoice_number 
+                              FROM payments p 
+                              LEFT JOIN customers c ON c.id = p.customer_id 
+                              LEFT JOIN sales_invoices si ON si.id = p.invoice_id
+                              WHERE p.user_id = ? AND p.status = ? 
+                              ORDER BY p.id DESC LIMIT 200");
+        $stmt->execute([$user_id, $statusFilter]);
+    } else {
+        $stmt = $db->prepare("SELECT p.*, c.name AS customer_name, si.invoice_number 
+                              FROM payments p 
+                              LEFT JOIN customers c ON c.id = p.customer_id 
+                              LEFT JOIN sales_invoices si ON si.id = p.invoice_id
+                              WHERE p.user_id = ? 
+                              ORDER BY p.id DESC LIMIT 200");
+        $stmt->execute([$user_id]);
+    }
     $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
     sendResponse(['success'=>true,'data'=>['payments'=>$rows]]);
 }

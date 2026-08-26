@@ -145,7 +145,8 @@ function handleGetInvoices($db, $user_id, $invoice_type) {
     $total = $stmt->fetch()['total'];
     
     // Get invoices with customer details
-    $sql = "SELECT i.*, c.name as customer_name, c.email as customer_email, c.mobile as customer_mobile
+    $sql = "SELECT i.*, c.name as customer_name, c.email as customer_email, c.mobile as customer_mobile,
+                   MD5(CONCAT(i.id, i.total_amount)) AS payment_token
             FROM {$table} i 
             LEFT JOIN {$customer_table} c ON i.{$customer_field} = c.id 
             WHERE {$where_clause} 

@@ -182,6 +182,74 @@ endif; ?>
                 } catch(_) {}
                 if (!img.getAttribute('src')) { img.src = '../images/invoicelogo.png'; }
             })();
+
+            // ── Dynamic Notification Badge Logic ──
+            (function() {
+                var style = document.createElement('style');
+                style.innerHTML = `
+                  @keyframes pulse-bell {
+                    0% { transform: scale(1) translate(100%, -50%); box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.8); }
+                    70% { transform: scale(1.1) translate(100%, -50%); box-shadow: 0 0 0 8px rgba(255, 193, 7, 0); }
+                    100% { transform: scale(1) translate(100%, -50%); box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+                  }
+                  .bell-pulse {
+                    animation: pulse-bell 2s infinite !important;
+                    background-color: #ffc107 !important;
+                    color: #212529 !important;
+                    border: 1px solid #d3a006 !important;
+                  }
+                `;
+                document.head.appendChild(style);
+
+                async function refreshHeaderNotification() {
+                    var badge = document.getElementById('notificationBadge');
+                    var btn = document.getElementById('notificationBtn');
+                    if (!badge) return;
+
+                    try {
+                        // Fetch pending sales invoices count
+                        var invResponse = await fetch('../api/invoices.php?type=sales&status=pending&limit=1', { credentials: 'include' });
+                        var invData = await invResponse.json();
+                        var pendingInvoicesCount = (invData.success && invData.data && invData.data.pagination) ? Number(invData.data.pagination.total || 0) : 0;
+
+                        // Fetch pending customer confirmations count
+                        var confResponse = await fetch('../api/payments.php?status=pending', { credentials: 'include' });
+                        var confData = await confResponse.json();
+                        var pendingConfirmationsCount = (confData.success && confData.data && confData.data.payments) ? confData.data.payments.length : 0;
+
+                        var totalCount = pendingInvoicesCount + pendingConfirmationsCount;
+
+                        if (totalCount > 0) {
+                            badge.textContent = totalCount;
+                            badge.style.display = 'inline-block';
+
+                            if (pendingConfirmationsCount > 0) {
+                                badge.classList.add('bell-pulse');
+                                btn.title = "Pending Payments: " + pendingInvoicesCount + " | Verify Confirmations: " + pendingConfirmationsCount;
+                            } else {
+                                badge.classList.remove('bell-pulse');
+                                badge.style.backgroundColor = '#dc3545';
+                                badge.style.color = '#fff';
+                                badge.style.border = 'none';
+                                btn.title = "Pending Payments (" + totalCount + ")";
+                            }
+                        } else {
+                            badge.style.display = 'none';
+                            badge.textContent = '0';
+                            badge.classList.remove('bell-pulse');
+                            btn.title = "No Pending Payments";
+                        }
+                    } catch (e) {
+                        // Ignore errors on public pages or session expiration
+                    }
+                }
+
+                // Initial run
+                refreshHeaderNotification();
+
+                // Expose globally
+                window.refreshHeaderNotification = refreshHeaderNotification;
+            })();
         })();
         </script>
         

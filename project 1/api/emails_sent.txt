@@ -1,0 +1,12 @@
+[2026-03-15 12:28:01] TO: g@gmail.com | SUB: Payment Pending - Invoice #INV1001
+BODY: Hello gathiya,
+
+This is a friendly reminder that your payment for invoice #INV1001 is still pending. 
+
+Outstanding Balance: ₹112.00
+
+Please settle the payment at your earliest convenience.
+
+Thank you,
+ronak
+---------------------------------

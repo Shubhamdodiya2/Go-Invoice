@@ -25,6 +25,40 @@ include '../includes/header.php';
   </div>
 </div>
 
+<!-- Verification Section -->
+<div id="verificationSection" style="display: none; padding: 0 20px; margin-bottom: 30px;">
+  <div class="card border-warning shadow-sm" style="border: 1px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; background: #fffdf6; box-shadow: 0 .125rem .25rem rgba(0,0,0,0.075);">
+    <div class="card-header bg-warning-subtle text-warning-emphasis fw-bold d-flex align-items-center justify-content-between py-3" style="background-color: #fff3cd; border-bottom: 1px solid #ffeeba; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-weight: bold;">
+      <span style="color: #856404; font-size: 15px;">
+        <i class="fa-solid fa-clock-rotate-left text-warning" style="margin-right: 8px; color: #ffc107;"></i>
+        Payment Confirmations Awaiting Verification
+      </span>
+      <span class="badge bg-warning text-dark rounded-pill" id="verificationBadgeCount" style="background-color: #ffc107; color: #212529; border-radius: 50rem; padding: 5px 10px; font-size: 12px;">0</span>
+    </div>
+    <div class="card-body" style="padding: 0;">
+      <div style="width: 100%; overflow-x: auto;">
+        <table class="table table-hover align-middle" style="font-size: 13px; width: 100%; margin-bottom: 0; border-collapse: collapse;">
+          <thead style="background: #f8f9fa;">
+            <tr>
+              <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Invoice No</th>
+              <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Customer</th>
+              <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Date Reported</th>
+              <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Amount Paid</th>
+              <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Reference / UTR</th>
+              <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Method</th>
+              <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Customer Notes</th>
+              <th style="width: 220px; padding: 12px; border-bottom: 2px solid #dee2e6; text-align: center;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="verificationBody">
+            <!-- Populated via Javascript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="invoice-table">
   <table class="table table-hover">
     <thead>
@@ -121,6 +155,8 @@ include '../includes/header.php';
             '<div class="btn-group">' +
               '<a class="btn btn-sm btn-outline-primary" href="' + viewLink + '" target="_blank" title="View"><i class="fa-regular fa-eye"></i></a>' +
               '<button class="btn btn-sm btn-outline-info ms-1 btn-reminder" ' +
+                'data-id="' + invoice.id + '" ' +
+                'data-token="' + invoice.payment_token + '" ' +
                 'data-inv="' + invoiceNumber + '" ' +
                 'data-name="' + customerName + '" ' +
                 'data-email="' + customerEmail + '" ' +
@@ -136,8 +172,130 @@ include '../includes/header.php';
     }
   }
 
+  // Load customer confirmations awaiting verification
+  async function loadPendingConfirmations() {
+    var section = document.getElementById('verificationSection');
+    var body = document.getElementById('verificationBody');
+    var badgeCount = document.getElementById('verificationBadgeCount');
+    if (!section || !body) return;
+
+    try {
+      var response = await fetch('../api/payments.php?status=pending', { credentials: 'include' });
+      var data = await response.json();
+
+      if (response.ok && data.success === true) {
+        var payments = data.data.payments || [];
+        if (payments.length === 0) {
+          section.style.display = 'none';
+          return;
+        }
+
+        section.style.display = 'block';
+        if (badgeCount) badgeCount.textContent = payments.length;
+
+        body.innerHTML = payments.map(function(p) {
+          var pNotes = p.notes || '';
+          if (pNotes.indexOf('Customer Self-Reported Confirmation. Customer Notes: ') === 0) {
+            pNotes = pNotes.replace('Customer Self-Reported Confirmation. Customer Notes: ', '');
+          }
+          if (pNotes.trim() === '') {
+            pNotes = '<span class="text-muted italic">No remarks</span>';
+          }
+          
+          return '<tr>' +
+            '<td class="fw-bold" style="padding: 12px; border-bottom: 1px solid #dee2e6;">' +
+              '<a href="print_sales_restored.php?id=' + p.invoice_id + '" target="_blank" title="View invoice details" style="color: #4f46e5; text-decoration: none; font-weight: bold;">' +
+                (p.invoice_number || 'N/A') +
+              '</a>' +
+            '</td>' +
+            '<td style="padding: 12px; border-bottom: 1px solid #dee2e6;">' + (p.customer_name || 'N/A') + '</td>' +
+            '<td style="padding: 12px; border-bottom: 1px solid #dee2e6;">' + p.payment_date + '</td>' +
+            '<td class="fw-bold text-success" style="padding: 12px; border-bottom: 1px solid #dee2e6;">₹' + Number(p.amount).toFixed(2) + '</td>' +
+            '<td style="padding: 12px; border-bottom: 1px solid #dee2e6;"><code>' + p.reference_number + '</code></td>' +
+            '<td style="padding: 12px; border-bottom: 1px solid #dee2e6;"><span class="badge bg-secondary text-uppercase" style="background-color: #6c757d; color: #fff; padding: 3px 6px; border-radius: 4px;">' + p.payment_method + '</span></td>' +
+            '<td style="padding: 12px; border-bottom: 1px solid #dee2e6; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="' + (p.notes || '') + '">' + pNotes + '</td>' +
+            '<td style="padding: 12px; border-bottom: 1px solid #dee2e6; text-align: center;">' +
+              '<button class="btn btn-sm btn-success text-white" style="background-color: #198754; border-color: #198754; padding: 4px 10px; font-size: 12px; margin-right: 5px;" onclick="verifyPayment(' + p.id + ', \'approve\')"><i class="fa-solid fa-check"></i> Approve</button>' +
+              '<button class="btn btn-sm btn-danger text-white" style="background-color: #dc3545; border-color: #dc3545; padding: 4px 10px; font-size: 12px;" onclick="verifyPayment(' + p.id + ', \'reject\')"><i class="fa-solid fa-xmark"></i> Reject</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+    } catch(err) {
+      console.error('Failed to load confirmations:', err);
+    }
+  }
+
+  // Merchant actions for pending self-reported payments
+  window.verifyPayment = function(paymentId, action) {
+    if (typeof Swal !== 'function') {
+      // Fallback if SweetAlert2 is not loaded
+      var confirmed = confirm('Are you sure you want to ' + action + ' this payment confirmation?');
+      if (!confirmed) return;
+      executeVerifyPayment(paymentId, action);
+      return;
+    }
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "Do you want to " + action + " this payment confirmation?",
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: action === 'approve' ? '#198754' : '#dc3545',
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: action === 'approve' ? 'Yes, approve it!' : 'Yes, reject it!'
+    }).then(function(result) {
+      if (result.isConfirmed) {
+        executeVerifyPayment(paymentId, action);
+      }
+    });
+  };
+
+  async function executeVerifyPayment(paymentId, action) {
+    try {
+      var response = await fetch('../api/verify_payment.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ payment_id: paymentId, action: action }),
+        credentials: 'include'
+      });
+      var data = await response.json();
+
+      if (response.ok && data.success === true) {
+        if (typeof Swal === 'function') {
+          Swal.fire(
+            action === 'approve' ? 'Approved!' : 'Rejected!',
+            data.message || 'Payment updated successfully.',
+            'success'
+          );
+        } else if (typeof showSuccess === 'function') {
+          showSuccess(data.message || 'Payment updated successfully!');
+        } else {
+          alert(data.message || 'Payment updated successfully!');
+        }
+        // Refresh views
+        loadPendingConfirmations();
+        loadPendingPayments();
+        if (typeof window.refreshHeaderNotification === 'function') {
+          window.refreshHeaderNotification();
+        }
+      } else {
+        throw new Error(data.error || 'Failed to verify payment');
+      }
+    } catch(err) {
+      if (typeof Swal === 'function') {
+        Swal.fire('Error!', err.message, 'error');
+      } else if (typeof showError === 'function') {
+        showError(err.message);
+      } else {
+        alert('Error: ' + err.message);
+      }
+    }
+  }
+
   // Initial data load
   loadPendingPayments();
+  loadPendingConfirmations();
 
   // Search functionality
   var searchButton = document.getElementById('btnPendingSearch');
@@ -194,6 +352,8 @@ include '../includes/header.php';
       var invoiceNumber = reminderData.inv || '';
       var customerName = reminderData.name || '';
       var balanceDue = reminderData.balance || '';
+      var invoiceId = reminderData.id || '';
+      var token = reminderData.token || '';
 
       if(!customerEmail) {
           alert('Customer has no email address!');
@@ -203,7 +363,11 @@ include '../includes/header.php';
       recipientField.value = customerEmail;
       subjectField.value = 'Payment Pending - Invoice #' + invoiceNumber;
 
-      var reminderMessage = `Hello ${customerName},\n\nThis is a friendly reminder that your payment for invoice #${invoiceNumber} is still pending. \n\nOutstanding Balance: ₹${balanceDue}\n\nPlease settle the payment at your earliest convenience.\n\nThank you,\n<?php echo htmlspecialchars($user_name); ?>`;
+      var pathParts = window.location.pathname.split('/');
+      pathParts.pop(); // remove 'pending_payments.php'
+      var portalLink = window.location.origin + pathParts.join('/') + '/payment_portal.php?id=' + invoiceId + '&token=' + token;
+
+      var reminderMessage = `Hello ${customerName},\n\nThis is a friendly reminder that your payment for invoice #${invoiceNumber} is still pending. \n\nOutstanding Balance: ₹${balanceDue}\n\nYou can view the invoice details and securely make a payment online at:\n${portalLink}\n\nPlease settle the payment at your earliest convenience.\n\nThank you,\n<?php echo htmlspecialchars($user_name ?? 'Merchant'); ?>`;
       messageField.value = reminderMessage;
 
       refreshMailtoLink();
